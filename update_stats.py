@@ -1,4 +1,4 @@
-"""Збирає кількість гравців у кланах OUN через API Supercell і пише stats.json."""
+"""Збирає дані кланів OUN через офіційне API Supercell і пише stats.json."""
 import json
 import os
 import sys
@@ -20,8 +20,18 @@ for tag in CLANS:
         headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.load(resp)
-    clans[tag] = {"name": data["name"], "members": int(data["members"])}
+        d = json.load(resp)
+    badges = d.get("badgeUrls") or {}
+    clans[tag] = {
+        "name": d.get("name", tag),
+        "description": d.get("description", ""),
+        "members": int(d.get("members", 0)),
+        "level": d.get("clanLevel"),
+        "points": d.get("clanPoints"),
+        "warWins": d.get("warWins"),
+        "warLeague": (d.get("warLeague") or {}).get("name"),
+        "badge": badges.get("large") or badges.get("medium") or badges.get("small"),
+    }
 
 out = {
     "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -30,4 +40,4 @@ out = {
 }
 with open("stats.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
-print(out)
+print("Готово:", out["total"], "гравців")

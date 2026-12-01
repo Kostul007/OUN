@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: wide header band, 3 clan cards, ladder of clan path, join strip */
+/* Layout: hero with fortress art and live total, equal 2x2 clan cards with emblems, perks, join steps, Telegram strip */
 :root{
-  --bg:#f4f6fb;
+  --bg:#f3f6fc;
   --surface:#ffffff;
   --ink:#0d1b3d;
   --muted:#4d5b7c;
@@ -31,15 +31,17 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background-color:var(--bg);
   background-image:
-    radial-gradient(900px 500px at 85% 420px,rgba(0,87,184,.16),transparent 70%),
-    radial-gradient(700px 420px at 5% 1100px,rgba(242,183,5,.12),transparent 70%),
+    radial-gradient(900px 500px at 85% 620px,rgba(0,87,184,.16),transparent 70%),
+    radial-gradient(700px 420px at 5% 1500px,rgba(242,183,5,.12),transparent 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 6l6 12h12L36 26l4 14-12-8-12 8 4-14-10-8h12z' fill='none' stroke='%230057b8' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-attachment:fixed;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-wrap:balance;margin:0}
 
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
@@ -49,7 +51,7 @@ nav{display:flex;gap:20px;font-weight:500;font-size:15px}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--ink)}
 
-.hero{background:linear-gradient(var(--blue) 0 50%,var(--gold) 50% 100%);padding:0;border-radius:0}
+.hero{background:linear-gradient(var(--blue) 0 50%,var(--gold) 50% 100%)}
 .hero-in{position:relative;overflow:hidden;background:#050b1f;color:#fff;padding:92px 0 84px}
 .hero-in .wrap{position:relative;z-index:1}
 .hero-art{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -58,53 +60,86 @@ nav a:hover{color:var(--ink)}
 .hero-art .st{animation:tw 3.6s ease-in-out infinite}
 .hero-art .st:nth-child(2n){animation-duration:4.8s;animation-delay:.7s}
 .hero-art .st:nth-child(3n){animation-duration:5.6s;animation-delay:1.4s}
-@media (prefers-reduced-motion:reduce){.hero-art .st{animation:none}}
-.card{transition:transform .2s ease,box-shadow .2s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,40,100,.18)}
-.facts small{display:block;font-size:12px;color:#8fa0c8;margin-top:2px}
-.count{margin-top:14px;font-size:15px;color:var(--muted)}
-.count b{color:var(--ink);font-family:var(--font-display);font-size:20px}
-.hero h1{font-weight:800;font-size:clamp(34px,6vw,64px);max-width:15ch}
-.hero p{max-width:56ch;margin:20px 0 28px;font-size:19px;color:#dfe7fa}
-.btn{display:inline-block;background:var(--gold);color:#101a38;font-weight:700;padding:14px 26px;border-radius:10px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.hero-art .st{animation:none}html{scroll-behavior:auto}}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero h1{font-weight:800;font-size:clamp(34px,6vw,64px);max-width:14ch}
+.hero p{max-width:54ch;margin:20px 0 28px;font-size:19px;color:#dfe7fa}
+.btn{display:inline-block;background:var(--gold);color:#101a38;font-weight:700;padding:14px 26px;border-radius:10px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn:hover{filter:brightness(1.07)}
-.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px;padding:0;list-style:none}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);margin-left:10px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:42px 0 0;padding:0;list-style:none}
 .facts li{font-size:14px;color:#c4d0ee}
-.facts b{display:block;font-family:var(--font-display);font-size:26px;color:var(--gold)}
+.facts b{display:block;font-family:var(--font-display);font-size:30px;color:var(--gold);line-height:1.2}
+.facts small{display:block;font-size:12px;color:#8fa0c8;margin-top:2px}
 
-section{padding:64px 0 0}
-h2{font-size:clamp(24px,4vw,34px);margin-bottom:12px}
-.lead{color:var(--muted);max-width:62ch;margin:0 0 28px}
+section{padding:72px 0 0}
+h2{font-size:clamp(24px,4vw,36px);margin-bottom:12px}
+.lead{color:var(--muted);max-width:64ch;margin:0 0 32px}
 
-.clans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;border-top:5px solid var(--blue)}
-.card.junior{border-top-color:var(--gold)}
-.card .role{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
-.card h3{font-size:20px;margin:8px 0 10px}
-.card p{margin:0;color:var(--muted);font-size:16px}
-
-.card{display:flex;flex-direction:column;gap:0}
-.card p{flex:1}
-.tag{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
-.tag code{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:15px;letter-spacing:.03em}
-.tag span{font-size:13px;color:var(--blue);font-weight:700}
+/* Clan cards */
+.clans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.clan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.clan::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.clan::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--c1),transparent 70%);opacity:.12;pointer-events:none}
+.clan:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,40,100,.18)}
+.clan-head{display:flex;gap:18px;align-items:center}
+.badge{position:relative;flex:none;width:92px;height:92px;display:grid;place-items:center}
+.badge svg,.badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,20,60,.35))}
+.badge img{opacity:0;transition:opacity .3s}
+.badge.has-img img{opacity:1}
+.badge.has-img svg{opacity:0}
+.cname{font-size:clamp(20px,3vw,26px);overflow-wrap:anywhere}
+.tag{margin-top:10px;display:inline-flex;align-items:center;gap:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+.tag code{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:14.5px;letter-spacing:.03em}
+.tag span{font-size:12.5px;color:var(--blue);font-weight:700}
 .tag:hover{border-color:var(--blue)}
-.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.desc{margin:18px 0 0;color:var(--muted);font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0 0}
+.stats[hidden]{display:none}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat dt{font-size:12.5px;color:var(--muted);margin:0}
+.stat dd{margin:2px 0 0;font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.fill{margin-top:16px}
+.fill[hidden]{display:none}
+.fill-top{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.fill-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2));width:0;transition:width .8s ease}
+.open{margin-top:auto;padding-top:20px}
+.open a{display:inline-block;font-weight:700;text-decoration:none;color:var(--blue);border-bottom:2px solid var(--gold)}
+.open a:hover{color:var(--ink)}
+
+/* Total */
+.total{margin-top:28px;background:linear-gradient(135deg,#071a45,#0a2f73);color:#fff;border-radius:22px;padding:34px 30px;display:grid;grid-template-columns:auto 1fr;gap:20px 40px;align-items:center}
+.total[hidden]{display:none}
+.total .big{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,9vw,92px);line-height:1;color:var(--gold)}
+.total .big small{display:block;font-family:var(--font-body);font-weight:500;font-size:15px;color:#c4d0ee;margin-top:8px}
+.seg{display:flex;height:16px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.12)}
+.seg i{display:block;height:100%;transition:width .8s ease}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:14.5px;color:#d8e2fa}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:11px;height:11px;border-radius:50%}
+.legend b{color:#fff}
+.total .upd{grid-column:1/-1;font-size:13px;color:#8fa0c8}
+@media (max-width:700px){.total{grid-template-columns:1fr}}
+
+/* Perks and steps */
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0;margin:0;list-style:none}
+.perks li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.perks .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--gold));color:#fff;font-weight:800;font-family:var(--font-display);font-size:18px;margin-bottom:14px}
+.perks h3{font-size:17px;margin-bottom:6px}
+.perks p{margin:0;color:var(--muted);font-size:15.5px}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
 .step{padding:24px;border-right:1px solid var(--line)}
 .step:last-child{border-right:0}
-.step .n{font-family:var(--font-display);font-weight:800;color:var(--gold);font-size:28px}
+.step .n{font-family:var(--font-display);font-weight:800;color:var(--gold);font-size:30px}
 .step h3{font-size:17px;margin:6px 0 8px}
 .step p{margin:0;color:var(--muted);font-size:15.5px}
 @media (max-width:700px){.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
 
-.life{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;margin:0;list-style:none}
-.life li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-weight:500}
-.life span{display:block;color:var(--muted);font-weight:400;font-size:14.5px;margin-top:2px}
-
-.join{margin-top:64px;background:var(--blue);color:#fff;border-radius:16px;padding:36px 28px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.join{margin-top:72px;background:linear-gradient(120deg,var(--blue),#0a3d8f);color:#fff;border-radius:22px;padding:40px 32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 .join h2{margin:0 0 6px}
 .join p{margin:0;color:#e3ecff;max-width:52ch}
-footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px}
+footer{padding:40px 0 52px;color:var(--muted);font-size:14.5px}
 </style>
 </head>
 <body>
@@ -112,8 +147,9 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px}
   <header class="top">
     <a class="logo" href="#top"><span class="flag" aria-hidden="true"></span>OUN</a>
     <nav aria-label="Розділи">
-      <a href="#about">Про союз</a>
       <a href="#clans">Клани</a>
+      <a href="#together">Разом</a>
+      <a href="#why">Союз</a>
       <a href="#join">Вступ</a>
     </nav>
   </header>
@@ -184,111 +220,196 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px}
       <rect width="1200" height="560" fill="url(#shade)"/>
     </svg>
     <div class="wrap">
-      <h1>Український союз кланів у Clash of Clans</h1>
-      <p>OUN, Організація Українських Націоналістів, об'єднує клани для війн, ліг, ігор і спільної гри українською. Починаєш у будь-якому клані союзу, а найкращі потрапляють у головний.</p>
-      <a class="btn" href="#join">Вступити до союзу</a>
+      <div class="eyebrow">Союз кланів Clash of Clans</div>
+      <h1>Чотири клани. Одна українська сила.</h1>
+      <p>OUN, Організація Українських Націоналістів, об'єднує рівноправні клани-союзники. Ми разом воюємо, допомагаємо одне одному й граємо українською.</p>
+      <a class="btn" href="#clans">Обрати клан</a><a class="btn ghost" href="#join">Як вступити</a>
       <ul class="facts">
-        <li><b>4</b>клани в союзі</li>
-        <li id="total-box" hidden><b id="total">—</b>гравців у кланах зараз<small id="updated"></small></li>
-        <li><b>КВ · ЛВК</b>регулярні війни</li>
+        <li><b>4</b>клани-союзники</li>
+        <li id="total-box" hidden><b id="total">0</b>гравців у союзі зараз</li>
+        <li><b>КВ · ЛВК</b>війни та ліги разом</li>
       </ul>
     </div>
   </div>
 </div>
 
 <main class="wrap">
-  <section id="about">
-    <h2>Про союз</h2>
-    <p class="lead">Ми граємо разом: клани союзу діляться досвідом, допомагають новачкам і піднімають найкращих гравців у головний клан. Спілкування, обговорення воєн і новини союзу ведемо в Telegram-групі.</p>
-    <ul class="life">
-      <li>Клановi війни<span>Регулярні КВ у кожному клані</span></li>
-      <li>Ліга війн кланів<span>Склад ЛВК формуємо з найактивніших</span></li>
-      <li>Клановi ігри<span>Спільні цілі й нагороди</span></li>
-      <li>Донати і столиця<span>Взаємодопомога та розвиток клану</span></li>
-    </ul>
-  </section>
-
   <section id="clans">
-    <h2>Клани союзу</h2>
-    <p class="lead">Чотири клани, у кожного свій склад і характер. Куди потрапиш, залежить від активності.</p>
+    <h2>Клани-союзники</h2>
+    <p class="lead">Усі чотири клани мають однакову вагу в союзі. Опис, емблему та склад кожного клану сайт бере прямо з гри й оновлює автоматично.</p>
     <div class="clans">
-      <article class="card">
-        <div class="role">Головний клан</div>
-        <h3>UKRAINE</h3>
-        <p>Основа союзу, 19 рівень клану. Сюди переходять найкращі гравці з інших кланів.</p>
-        <button class="tag" type="button" data-tag="#2LQ0J8PYQ" aria-label="Скопіювати тег #2LQ0J8PYQ"><code>#2LQ0J8PYQ</code><span>Копіювати</span></button>
+
+      <article class="clan" data-tag="#2LQ0J8PYQ" style="--c1:#0057b8;--c2:#f2b705">
+        <div class="clan-head">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0057b8"/><stop offset="1" stop-color="#f2b705"/></linearGradient></defs><path d="M50 4l38 12v30c0 25-16 42-38 50C28 88 12 71 12 46V16z" fill="url(#g1)" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="38" fill="#fff">U</text></svg><img alt="Емблема клану UKRAINE" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div>
+            <h3 class="cname">UKRAINE</h3>
+            <button class="tag" type="button" data-copy="#2LQ0J8PYQ" aria-label="Скопіювати тег #2LQ0J8PYQ"><code>#2LQ0J8PYQ</code><span>Копіювати</span></button>
+          </div>
+        </div>
+        <p class="desc">Клан союзу OUN. Повний опис, склад і результати війн дивіться в профілі клану в грі.</p>
+        <dl class="stats" hidden></dl>
+        <div class="fill" hidden><div class="fill-top"><span>Склад</span><b class="fill-n"></b></div><div class="fill-bar"><i></i></div></div>
+        <div class="open"><a href="https://link.clashofclans.com/uk?action=OpenClanProfile&amp;tag=%232LQ0J8PYQ" target="_blank" rel="noopener">Відкрити клан у грі</a></div>
       </article>
-      <article class="card">
-        <div class="role">Клан союзу</div>
-        <h3>Символ Життя</h3>
-        <p>Клан OUN зі спільними правилами та підтримкою всього союзу.</p>
-        <button class="tag" type="button" data-tag="#2QYPGQ8VU" aria-label="Скопіювати тег #2QYPGQ8VU"><code>#2QYPGQ8VU</code><span>Копіювати</span></button>
+
+      <article class="clan" data-tag="#2QYPGQ8VU" style="--c1:#1b8a6b;--c2:#f2b705">
+        <div class="clan-head">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b8a6b"/><stop offset="1" stop-color="#f2b705"/></linearGradient></defs><path d="M50 4l38 12v30c0 25-16 42-38 50C28 88 12 71 12 46V16z" fill="url(#g2)" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="38" fill="#fff">С</text></svg><img alt="Емблема клану Символ Життя" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div>
+            <h3 class="cname">Символ Життя</h3>
+            <button class="tag" type="button" data-copy="#2QYPGQ8VU" aria-label="Скопіювати тег #2QYPGQ8VU"><code>#2QYPGQ8VU</code><span>Копіювати</span></button>
+          </div>
+        </div>
+        <p class="desc">Клан союзу OUN. Повний опис, склад і результати війн дивіться в профілі клану в грі.</p>
+        <dl class="stats" hidden></dl>
+        <div class="fill" hidden><div class="fill-top"><span>Склад</span><b class="fill-n"></b></div><div class="fill-bar"><i></i></div></div>
+        <div class="open"><a href="https://link.clashofclans.com/uk?action=OpenClanProfile&amp;tag=%232QYPGQ8VU" target="_blank" rel="noopener">Відкрити клан у грі</a></div>
       </article>
-      <article class="card junior">
-        <div class="role">Клан союзу</div>
-        <h3>SUPAR STAR KING</h3>
-        <p>Клан OUN, де росте новий склад і де можна показати себе на війнах.</p>
-        <button class="tag" type="button" data-tag="#2YJ09URLC" aria-label="Скопіювати тег #2YJ09URLC"><code>#2YJ09URLC</code><span>Копіювати</span></button>
+
+      <article class="clan" data-tag="#2YJ09URLC" style="--c1:#7a4fd1;--c2:#f2b705">
+        <div class="clan-head">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4fd1"/><stop offset="1" stop-color="#f2b705"/></linearGradient></defs><path d="M50 4l38 12v30c0 25-16 42-38 50C28 88 12 71 12 46V16z" fill="url(#g3)" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="38" fill="#fff">S</text></svg><img alt="Емблема клану SUPAR STAR KING" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div>
+            <h3 class="cname">SUPAR STAR KING</h3>
+            <button class="tag" type="button" data-copy="#2YJ09URLC" aria-label="Скопіювати тег #2YJ09URLC"><code>#2YJ09URLC</code><span>Копіювати</span></button>
+          </div>
+        </div>
+        <p class="desc">Клан союзу OUN. Повний опис, склад і результати війн дивіться в профілі клану в грі.</p>
+        <dl class="stats" hidden></dl>
+        <div class="fill" hidden><div class="fill-top"><span>Склад</span><b class="fill-n"></b></div><div class="fill-bar"><i></i></div></div>
+        <div class="open"><a href="https://link.clashofclans.com/uk?action=OpenClanProfile&amp;tag=%232YJ09URLC" target="_blank" rel="noopener">Відкрити клан у грі</a></div>
       </article>
-      <article class="card junior">
-        <div class="role">Клан союзу</div>
-        <h3>[AzOv]_UA</h3>
-        <p>Клан OUN з активними війнами та дружньою спільнотою.</p>
-        <button class="tag" type="button" data-tag="#2CPQ8CYV2" aria-label="Скопіювати тег #2CPQ8CYV2"><code>#2CPQ8CYV2</code><span>Копіювати</span></button>
+
+      <article class="clan" data-tag="#2CPQ8CYV2" style="--c1:#d2552b;--c2:#f2b705">
+        <div class="clan-head">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2552b"/><stop offset="1" stop-color="#f2b705"/></linearGradient></defs><path d="M50 4l38 12v30c0 25-16 42-38 50C28 88 12 71 12 46V16z" fill="url(#g4)" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="38" fill="#fff">A</text></svg><img alt="Емблема клану [AzOv]_UA" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div>
+            <h3 class="cname">[AzOv]_UA</h3>
+            <button class="tag" type="button" data-copy="#2CPQ8CYV2" aria-label="Скопіювати тег #2CPQ8CYV2"><code>#2CPQ8CYV2</code><span>Копіювати</span></button>
+          </div>
+        </div>
+        <p class="desc">Клан союзу OUN. Повний опис, склад і результати війн дивіться в профілі клану в грі.</p>
+        <dl class="stats" hidden></dl>
+        <div class="fill" hidden><div class="fill-top"><span>Склад</span><b class="fill-n"></b></div><div class="fill-bar"><i></i></div></div>
+        <div class="open"><a href="https://link.clashofclans.com/uk?action=OpenClanProfile&amp;tag=%232CPQ8CYV2" target="_blank" rel="noopener">Відкрити клан у грі</a></div>
       </article>
+
+    </div>
+
+    <div class="total" id="together" hidden>
+      <div class="big"><span id="total-big">0</span><small id="total-of"></small></div>
+      <div>
+        <div class="seg" id="seg" role="img" aria-label="Розподіл гравців по кланах"></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <div class="upd" id="upd"></div>
     </div>
   </section>
 
-  <section id="path">
-    <h2>Шлях гравця</h2>
-    <p class="lead">Так виглядає вступ і ріст у союзі.</p>
+  <section id="why">
+    <h2>Чому союз</h2>
+    <p class="lead">Союз існує для того, щоб кожному гравцеві було з ким і з чим рости.</p>
+    <ul class="perks">
+      <li><div class="ic">1</div><h3>Рівні між рівними</h3><p>Немає головного й другорядних кланів. Усі чотири клани мають однаковий голос у союзі.</p></li>
+      <li><div class="ic">2</div><h3>Війни та ліги</h3><p>Регулярні клановi війни, ліга війн кланів і клановi ігри з однодумцями.</p></li>
+      <li><div class="ic">3</div><h3>Взаємодопомога</h3><p>Донати, поради щодо баз і атак, допомога новачкам у розвитку.</p></li>
+      <li><div class="ic">4</div><h3>Одна спільнота</h3><p>Спільна Telegram-група, новини, розіграші й живе спілкування українською.</p></li>
+    </ul>
+  </section>
+
+  <section id="how">
+    <h2>Як приєднатися</h2>
+    <p class="lead">Три кроки, і ти в союзі.</p>
     <div class="path">
-      <div class="step"><div class="n">1</div><h3>Заявка</h3><p>Пишеш у Telegram-групі, вказуєш свій ігровий нік.</p></div>
-      <div class="step"><div class="n">2</div><h3>Клан союзу</h3><p>Береш участь у війнах, донатиш, граєш клановi ігри.</p></div>
-      <div class="step"><div class="n">3</div><h3>Головний клан</h3><p>Найактивніших піднімаємо в UKRAINE і ставимо в склад ЛВК.</p></div>
+      <div class="step"><div class="n">1</div><h3>Обери клан</h3><p>Прочитай опис і подивись склад. Кнопка «Відкрити клан у грі» відкриє його профіль.</p></div>
+      <div class="step"><div class="n">2</div><h3>Подай заявку</h3><p>У грі відкрий профіль клану й натисни «Приєднатися», або скопіюй тег і знайди клан у пошуку.</p></div>
+      <div class="step"><div class="n">3</div><h3>Напиши в Telegram</h3><p>Зайди в групу союзу, вкажи свій ігровий нік, і тебе привітають.</p></div>
     </div>
   </section>
 
   <div class="join" id="join">
     <div>
       <h2>Готовий приєднатися?</h2>
-      <p>Напиши в Telegram-групі союзу OUN. Вкажи свій ігровий нік, і ми підберемо клан.</p>
+      <p>Напиши в Telegram-групі союзу OUN й вкажи свій ігровий нік. Допоможемо з вибором клану.</p>
     </div>
-    <span class="btn" role="note">Telegram: група OUN</span>
+    <span class="btn" id="tg" role="note">Telegram: група OUN</span>
   </div>
 </main>
 
-<footer class="wrap">OUN · Організація Українських Націоналістів · Clash of Clans</footer>
+<footer class="wrap">OUN · Організація Українських Націоналістів · Clash of Clans. Неофіційний сайт спільноти, не пов'язаний із Supercell.</footer>
+
 <script>
-/* Живі цифри: stats.json оновлює GitHub Actions. Немає файлу або помилка, цифри просто не показуються. */
-fetch('stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(s){
-  if(!s||!s.clans||typeof s.total!=='number')return;
-  document.getElementById('total').textContent=s.total;
-  document.getElementById('total-box').hidden=false;
-  if(s.updated){var d=new Date(s.updated);if(!isNaN(d))document.getElementById('updated').textContent='оновлено '+d.toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+/* Встав сюди посилання на Telegram-групу, наприклад 'https://t.me/назва_групи' */
+var TELEGRAM_URL = '';
+
+(function(){
+  var tg=document.getElementById('tg');
+  if(TELEGRAM_URL){var a=document.createElement('a');a.className='btn';a.id='tg';a.href=TELEGRAM_URL;a.target='_blank';a.rel='noopener';a.textContent='Приєднатися в Telegram';tg.replaceWith(a)}
+
   document.querySelectorAll('.tag').forEach(function(b){
-    var c=s.clans[b.dataset.tag];
-    if(c&&typeof c.members==='number'){
-      var el=document.createElement('div');el.className='count';
-      el.innerHTML='<b>'+c.members+'</b> / 50 гравців';
-      b.parentNode.insertBefore(el,b);
-    }
+    b.addEventListener('click',function(){
+      var label=b.querySelector('span'),tag=b.dataset.copy;
+      function done(t){label.textContent=t;setTimeout(function(){label.textContent='Копіювати'},1800)}
+      function fallback(){
+        var r=document.createRange();r.selectNodeContents(b.querySelector('code'));
+        var s=window.getSelection();s.removeAllRanges();s.addRange(r);done('Виділено, натисни Ctrl+C');
+      }
+      try{navigator.clipboard.writeText(tag).then(function(){done('Скопійовано')},fallback)}catch(e){fallback()}
+    });
   });
-}).catch(function(){});
-document.querySelectorAll('.tag').forEach(function(b){
-  b.addEventListener('click',function(){
-    var label=b.querySelector('span'),tag=b.dataset.tag;
-    function done(t){label.textContent=t;setTimeout(function(){label.textContent='Копіювати'},1800)}
-    try{
-      navigator.clipboard.writeText(tag).then(function(){done('Скопійовано')},function(){fallback()});
-    }catch(e){fallback()}
-    function fallback(){
-      var r=document.createRange();r.selectNodeContents(b.querySelector('code'));
-      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
-      done('Виділено, натисни Ctrl+C');
-    }
-  });
-});
+
+  /* Живі дані: stats.json оновлює GitHub Actions з офіційного API гри. Немає файлу або помилка: лишається статичний вигляд. */
+  var COLORS={'#2LQ0J8PYQ':'#0057b8','#2QYPGQ8VU':'#1b8a6b','#2YJ09URLC':'#7a4fd1','#2CPQ8CYV2':'#d2552b'};
+  function stat(dl,label,value){
+    var box=document.createElement('div');box.className='stat';
+    var dt=document.createElement('dt');dt.textContent=label;
+    var dd=document.createElement('dd');dd.textContent=value;
+    box.appendChild(dt);box.appendChild(dd);dl.appendChild(box);
+  }
+  fetch('stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(s){
+    if(!s||!s.clans||typeof s.total!=='number')return;
+    var nf=new Intl.NumberFormat('uk-UA');
+    document.getElementById('total').textContent=s.total;
+    document.getElementById('total-box').hidden=false;
+
+    document.querySelectorAll('.clan').forEach(function(card){
+      var c=s.clans[card.dataset.tag];if(!c)return;
+      if(c.description){card.querySelector('.desc').textContent=c.description}
+      if(c.badge){
+        var img=card.querySelector('.badge img');
+        img.onload=function(){img.parentNode.classList.add('has-img')};
+        img.src=c.badge;
+      }
+      var dl=card.querySelector('.stats');dl.textContent='';
+      if(typeof c.level==='number')stat(dl,'Рівень клану',c.level);
+      if(c.warLeague)stat(dl,'Ліга війн',c.warLeague);
+      if(typeof c.warWins==='number')stat(dl,'Перемог у війнах',nf.format(c.warWins));
+      if(typeof c.points==='number')stat(dl,'Очки клану',nf.format(c.points));
+      dl.hidden=!dl.children.length;
+      if(typeof c.members==='number'){
+        var f=card.querySelector('.fill');f.hidden=false;
+        f.querySelector('.fill-n').textContent=c.members+' / 50 гравців';
+        requestAnimationFrame(function(){f.querySelector('i').style.width=Math.min(100,c.members/50*100)+'%'});
+      }
+    });
+
+    var tags=Object.keys(COLORS).filter(function(t){return s.clans[t]});
+    var seg=document.getElementById('seg'),lg=document.getElementById('legend');
+    tags.forEach(function(t){
+      var c=s.clans[t],i=document.createElement('i');
+      i.style.background=COLORS[t];i.style.width='0';i.title=c.name+': '+c.members;seg.appendChild(i);
+      requestAnimationFrame(function(){i.style.width=(c.members/(tags.length*50)*100)+'%'});
+      var li=document.createElement('li'),dot=document.createElement('i');dot.style.background=COLORS[t];
+      var b=document.createElement('b');b.textContent=c.members;
+      li.appendChild(dot);li.appendChild(document.createTextNode(c.name+' '));li.appendChild(b);lg.appendChild(li);
+    });
+    document.getElementById('total-big').textContent=s.total;
+    document.getElementById('total-of').textContent='гравців у союзі з '+(tags.length*50)+' місць';
+    if(s.updated){var d=new Date(s.updated);if(!isNaN(d))document.getElementById('upd').textContent='Дані з гри, оновлено '+d.toLocaleString('uk-UA',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})+'. Оновлюються кожні 30 хвилин.'}
+    document.getElementById('together').hidden=false;
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
