@@ -31,7 +31,12 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+body{margin:0;background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 85% 420px,rgba(0,87,184,.16),transparent 70%),
+    radial-gradient(700px 420px at 5% 1100px,rgba(242,183,5,.12),transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 6l6 12h12L36 26l4 14-12-8-12 8 4-14-10-8h12z' fill='none' stroke='%230057b8' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-attachment:scroll;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -45,7 +50,13 @@ nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--ink)}
 
 .hero{background:linear-gradient(var(--blue) 0 50%,var(--gold) 50% 100%);padding:0;border-radius:0}
-.hero-in{background:linear-gradient(180deg,rgba(7,16,40,.82),rgba(7,16,40,.9));color:#fff;padding:64px 0 56px}
+.hero-in{background:
+  radial-gradient(600px 300px at 90% 0%,rgba(0,87,184,.55),transparent 70%),
+  radial-gradient(500px 260px at 0% 100%,rgba(242,183,5,.22),transparent 70%),
+  linear-gradient(180deg,rgba(7,16,40,.9),rgba(7,16,40,.96));color:#fff;padding:64px 0 56px}
+.facts small{display:block;font-size:12px;color:#8fa0c8;margin-top:2px}
+.count{margin-top:14px;font-size:15px;color:var(--muted)}
+.count b{color:var(--ink);font-family:var(--font-display);font-size:20px}
 .hero h1{font-weight:800;font-size:clamp(34px,6vw,64px);max-width:15ch}
 .hero p{max-width:56ch;margin:20px 0 28px;font-size:19px;color:#dfe7fa}
 .btn{display:inline-block;background:var(--gold);color:#101a38;font-weight:700;padding:14px 26px;border-radius:10px;text-decoration:none}
@@ -109,7 +120,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px}
       <a class="btn" href="#join">Вступити до союзу</a>
       <ul class="facts">
         <li><b>4</b>клани в союзі</li>
-        <li><b>ТХ10+</b>вимога до гравців</li>
+        <li id="total-box" hidden><b id="total">—</b>гравців у кланах зараз<small id="updated"></small></li>
         <li><b>КВ · ЛВК</b>регулярні війни</li>
       </ul>
     </div>
@@ -130,7 +141,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px}
 
   <section id="clans">
     <h2>Клани союзу</h2>
-    <p class="lead">Чотири клани, у кожного свій склад і характер. Куди потрапиш, залежить від рівня ратуші та активності.</p>
+    <p class="lead">Чотири клани, у кожного свій склад і характер. Куди потрапиш, залежить від активності.</p>
     <div class="clans">
       <article class="card">
         <div class="role">Головний клан</div>
@@ -163,7 +174,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px}
     <h2>Шлях гравця</h2>
     <p class="lead">Так виглядає вступ і ріст у союзі.</p>
     <div class="path">
-      <div class="step"><div class="n">1</div><h3>Заявка</h3><p>Пишеш у Telegram-групі, вказуєш нік і рівень ратуші. Потрібен ТХ10 або вище.</p></div>
+      <div class="step"><div class="n">1</div><h3>Заявка</h3><p>Пишеш у Telegram-групі, вказуєш свій ігровий нік.</p></div>
       <div class="step"><div class="n">2</div><h3>Клан союзу</h3><p>Береш участь у війнах, донатиш, граєш клановi ігри.</p></div>
       <div class="step"><div class="n">3</div><h3>Головний клан</h3><p>Найактивніших піднімаємо в UKRAINE і ставимо в склад ЛВК.</p></div>
     </div>
@@ -172,7 +183,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px}
   <div class="join" id="join">
     <div>
       <h2>Готовий приєднатися?</h2>
-      <p>Напиши в Telegram-групі союзу OUN. Вкажи свій ігровий нік і рівень ратуші, і ми підберемо клан.</p>
+      <p>Напиши в Telegram-групі союзу OUN. Вкажи свій ігровий нік, і ми підберемо клан.</p>
     </div>
     <span class="btn" role="note">Telegram: група OUN</span>
   </div>
@@ -180,6 +191,21 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px}
 
 <footer class="wrap">OUN · Організація Українських Націоналістів · Clash of Clans</footer>
 <script>
+/* Живі цифри: stats.json оновлює GitHub Actions. Немає файлу або помилка, цифри просто не показуються. */
+fetch('stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(s){
+  if(!s||!s.clans||typeof s.total!=='number')return;
+  document.getElementById('total').textContent=s.total;
+  document.getElementById('total-box').hidden=false;
+  if(s.updated){var d=new Date(s.updated);if(!isNaN(d))document.getElementById('updated').textContent='оновлено '+d.toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+  document.querySelectorAll('.tag').forEach(function(b){
+    var c=s.clans[b.dataset.tag];
+    if(c&&typeof c.members==='number'){
+      var el=document.createElement('div');el.className='count';
+      el.innerHTML='<b>'+c.members+'</b> / 50 гравців';
+      b.parentNode.insertBefore(el,b);
+    }
+  });
+}).catch(function(){});
 document.querySelectorAll('.tag').forEach(function(b){
   b.addEventListener('click',function(){
     var label=b.querySelector('span'),tag=b.dataset.tag;
